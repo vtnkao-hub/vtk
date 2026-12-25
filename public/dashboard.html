@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tài khoản — VTK</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;padding:32px;background:#09090b;color:#fafafa;font:14px system-ui,sans-serif}
+    main{max-width:680px;margin:40px auto}.box{margin-top:20px;padding:22px;border:1px solid #29292e;border-radius:12px;background:#111113}
+    h1{font-size:24px}.row{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid #29292e}
+    .row:last-child{border:0}.key{color:#a1a1aa}.value{overflow-wrap:anywhere;text-align:right}
+    button{margin-top:20px;padding:10px 16px;border:0;border-radius:8px;cursor:pointer}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Tài khoản VTK</h1>
+    <p id="status">Đang xác minh phiên đăng nhập…</p>
+    <section class="box" id="profile" hidden>
+      <div class="row"><span class="key">Email</span><span class="value" id="email"></span></div>
+      <div class="row"><span class="key">Tên</span><span class="value" id="name"></span></div>
+      <div class="row"><span class="key">Google ID</span><span class="value" id="sub"></span></div>
+    </section>
+    <button id="logout" hidden>Đăng xuất</button>
+  </main>
+  <script>
+    const statusEl = document.getElementById('status');
+    fetch('/api/me', { credentials: 'same-origin' }).then(async response => {
+      if (response.status === 401) { location.replace('/login.html'); return null; }
+      if (!response.ok) throw new Error('Không thể tải thông tin tài khoản');
+      return response.json();
+    }).then(data => {
+      if (!data) return;
+      document.getElementById('email').textContent = data.email || '';
+      document.getElementById('name').textContent = data.name || '—';
+      document.getElementById('sub').textContent = data.sub || '';
+      document.getElementById('profile').hidden = false;
+      document.getElementById('logout').hidden = false;
+      statusEl.textContent = 'Bạn đã đăng nhập thành công.';
+    }).catch(() => { statusEl.textContent = 'Không thể tải thông tin tài khoản.'; });
+    document.getElementById('logout').addEventListener('click', async () => {
+      await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' });
+      location.replace('/login.html');
+    });
+  </script>
+</body>
+</html>
