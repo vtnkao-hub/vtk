@@ -14,7 +14,7 @@ export default function handler(req, res) {
   }
 
   const cookies = req.headers.cookie || '';
-  if (!/(^|;\s*)audit_consent=1(?:;|$)/.test(cookies)) {
+  if (!/(^|;\\s*)audit_consent=1(?:;|$)/.test(cookies)) {
     return res.status(400).json({ error: 'Please review and accept the login data notice first.' });
   }
 
@@ -39,5 +39,5 @@ export default function handler(req, res) {
     prompt: 'select_account',
   });
 
-  return res.redirect(302, \`https://accounts.google.com/o/oauth2/v2/auth?\${params.toString()}\`);
+  return res.redirect(302, 'https://accounts.google.com/o/oauth2/v2/auth?' + params.toString());
 }
