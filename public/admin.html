@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Login audit — VTK</title>
+  <style>
+    body{margin:0;padding:28px;background:#09090b;color:#fafafa;font:13px system-ui,sans-serif}main{max-width:1100px;margin:auto}
+    h1{font-size:22px}p{color:#a1a1aa}table{width:100%;border-collapse:collapse;margin-top:22px}th,td{text-align:left;padding:12px;border-bottom:1px solid #29292e;overflow-wrap:anywhere}th{color:#a1a1aa}
+    .wrap{overflow-x:auto}.error{color:#fca5a5}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Lịch sử đăng nhập</h1>
+    <p>Chỉ tài khoản có email nằm trong ADMIN_EMAILS mới xem được dữ liệu này.</p>
+    <p id="status">Đang tải…</p>
+    <div class="wrap"><table>
+      <thead><tr><th>Thời gian</th><th>Email</th><th>IP</th><th>Trình duyệt</th></tr></thead>
+      <tbody id="events"></tbody>
+    </table></div>
+  </main>
+  <script>
+    const statusEl = document.getElementById('status');
+    fetch('/api/admin/login-events?limit=100', { credentials: 'same-origin' }).then(async response => {
+      if (response.status === 403) throw new Error('Bạn không có quyền quản trị.');
+      if (!response.ok) throw new Error('Không thể tải lịch sử đăng nhập.');
+      return response.json();
+    }).then(data => {
+      const body = document.getElementById('events');
+      for (const event of data.events || []) {
+        const tr = document.createElement('tr');
+        for (const value of [new Date(event.created_at).toLocaleString(), event.email, event.ip, event.user_agent]) {
+          const td = document.createElement('td');
+          td.textContent = value || '—';
+          tr.appendChild(td);
+        }
+        body.appendChild(tr);
+      }
+      statusEl.textContent = `Đã tải ${(data.events || []).length} sự kiện.`;
+    }).catch(error => { statusEl.textContent = error.message; statusEl.className = 'error'; });
+  </script>
+</body>
+</html>
