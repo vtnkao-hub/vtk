@@ -14,7 +14,7 @@ export default function handler(req, res) {
   }
 
   const cookies = req.headers.cookie || '';
-  if (!/(^|;\\s*)audit_consent=1(?:;|$)/.test(cookies)) {
+  if (!/(^|;\s*)audit_consent=1(?:;|$)/.test(cookies)) {
     return res.status(400).json({ error: 'Please review and accept the login data notice first.' });
   }
 
