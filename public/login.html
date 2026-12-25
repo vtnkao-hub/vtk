@@ -40,10 +40,17 @@
     const login = document.getElementById('login');
     const error = document.getElementById('error');
     consent.addEventListener('change', () => { login.disabled = !consent.checked; });
-    login.addEventListener('click', () => {
+    login.addEventListener('click', async () => {
       if (!consent.checked) return;
-      document.cookie = 'audit_consent=1; Path=/; Max-Age=600; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
-      location.assign('/api/auth/login');
+      login.disabled = true;
+      try {
+        const response = await fetch('/api/consent', { method: 'POST', credentials: 'same-origin' });
+        if (!response.ok) throw new Error('Không thể lưu xác nhận đồng ý.');
+        location.assign('/api/auth/login');
+      } catch (e) {
+        error.textContent = e.message;
+        login.disabled = false;
+      }
     });
     if (new URLSearchParams(location.search).has('error')) {
       error.textContent = 'Đăng nhập chưa hoàn tất. Vui lòng thử lại.';
