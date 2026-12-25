@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login – Vercel</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #000;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 32px;
+      font-weight: 600;
+      font-size: 18px;
+    }
+    .logo svg { width: 24px; height: 24px; fill: #fff; }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: #0a0a0a;
+      border: 1px solid #262626;
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+    }
+    h1 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    p.subtitle {
+      font-size: 13px;
+      color: #888;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .btn {
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid #333;
+      background: #111;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: #1a1a1a; }
+    .btn.primary {
+      background: #fff;
+      color: #000;
+      border-color: #fff;
+    }
+    .btn.primary:hover { background: #e5e5e5; }
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #555;
+      font-size: 12px;
+      margin: 20px 0;
+    }
+    .divider::before, .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #262626;
+    }
+    input[type="email"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #333;
+      background: #000;
+      color: #fff;
+      font-size: 14px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    input[type="email"]:focus { border-color: #666; }
+    .footer {
+      margin-top: 24px;
+      font-size: 12px;
+      color: #555;
+      text-align: center;
+    }
+    .footer a { color: #888; text-decoration: none; }
+    .footer a:hover { color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="logo">
+    <svg viewBox="0 0 76 65" xmlns="http://www.w3.org/2000/svg">
+      <path d="M37.59.25l36.95 64H.64l36.95-64z"/>
+    </svg>
+    <span>Vercel</span>
+  </div>
+
+  <div class="card">
+    <h1>Log in to Vercel</h1>
+    <p class="subtitle">Continue with your account to deploy</p>
+
+    <button class="btn primary" type="button" onclick="loginWithGoogle()">
+      <svg width="16" height="16" viewBox="0 0 48 48">
+        <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.2 6.1 29.4 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.5-.4-3.5z"/>
+        <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.2 6.1 29.4 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+        <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.6 39.6 16.3 44 24 44z"/>
+        <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.5-.4-3.5z"/>
+      </svg>
+      Continue with Google
+    </button>
+
+    <div class="divider">or</div>
+
+    <form onsubmit="event.preventDefault(); submitEmail();">
+      <input type="email" id="email" placeholder="Email address" required />
+      <button class="btn" type="submit">Continue with Email</button>
+    </form>
+  </div>
+
+  <div class="footer">
+    By continuing, you agree to Vercel's <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.
+  </div>
+
+  <script>
+    // ⚠️ Đây chỉ là mô phỏng. KHÔNG thu thập mật khẩu hay token thật.
+    // Trong triển khai hợp pháp, hãy chuyển hướng đến Google OAuth thật:
+    function loginWithGoogle() {
+      // Ví dụ chuyển hướng đến endpoint OAuth của bạn
+      window.location.href = "/api/auth/google";
+    }
+
+    async function submitEmail() {
+      const email = document.getElementById("email").value;
+      // Gửi email đến serverless function của bạn (chỉ email, không mật khẩu)
+      await fetch("/api/log", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, source: "email-form" }),
+      });
+      alert("Đã ghi nhận email (demo).");
+    }
+  </script>
+</body>
+</html>
