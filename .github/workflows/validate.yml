@@ -1,0 +1,21 @@
+name: Validate UI study
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Check required files
+        run: |
+          test -f index.html
+          test -f public/index.html
+          test -f api/health.js
+      - name: Check API syntax
+        run: node --check api/health.js
